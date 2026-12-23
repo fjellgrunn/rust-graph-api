@@ -1,0 +1,1395 @@
+[
+  {
+    "name": "key only",
+    "query": {
+      "root": {
+        "kt": "account",
+        "pk": "acct-7"
+      },
+      "select": []
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "expected": {
+      "key": {
+        "kt": "account",
+        "pk": "acct-7"
+      },
+      "fields": {},
+      "edges": {}
+    }
+  },
+  {
+    "name": "missing record",
+    "query": {
+      "root": {
+        "kt": "account",
+        "pk": "missing"
+      },
+      "select": []
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "expected": null
+  },
+  {
+    "name": "denied root",
+    "query": {
+      "root": {
+        "kt": "entry",
+        "pk": 0,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": []
+    },
+    "context": {
+      "account": "acct-8",
+      "directory": true
+    },
+    "expected": null
+  },
+  {
+    "name": "missing typed zero",
+    "query": {
+      "root": {
+        "kt": "entry",
+        "pk": "0",
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": []
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "expected": null
+  },
+  {
+    "name": "directory",
+    "query": {
+      "root": {
+        "kt": "entry",
+        "pk": 0,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "merchant": {
+          "select": [
+            "name"
+          ]
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "expected": {
+      "key": {
+        "kt": "entry",
+        "pk": 0,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "fields": {},
+      "edges": {
+        "merchant": {
+          "nodes": [
+            {
+              "key": {
+                "kt": "merchant",
+                "pk": "m-9"
+              },
+              "fields": {
+                "name": "North Pier Books"
+              },
+              "edges": {}
+            }
+          ],
+          "nextOffset": null
+        }
+      }
+    }
+  },
+  {
+    "name": "directory hidden",
+    "query": {
+      "root": {
+        "kt": "entry",
+        "pk": 0,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "merchant": {
+          "select": [
+            "name"
+          ]
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": false
+    },
+    "expected": {
+      "key": {
+        "kt": "entry",
+        "pk": 0,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "fields": {},
+      "edges": {
+        "merchant": {
+          "nodes": [],
+          "nextOffset": null
+        }
+      }
+    }
+  },
+  {
+    "name": "denied merchant",
+    "query": {
+      "root": {
+        "kt": "merchant",
+        "pk": "m-9"
+      },
+      "select": []
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": false
+    },
+    "expected": null
+  },
+  {
+    "name": "parent chain",
+    "query": {
+      "root": {
+        "kt": "entry",
+        "pk": 1,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "statement": {
+          "select": [
+            "status"
+          ],
+          "expand": {
+            "account": {
+              "select": [
+                "label"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "expected": {
+      "key": {
+        "kt": "entry",
+        "pk": 1,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "fields": {},
+      "edges": {
+        "statement": {
+          "nodes": [
+            {
+              "key": {
+                "kt": "statement",
+                "pk": "2026-11",
+                "loc": [
+                  {
+                    "kt": "account",
+                    "lk": "acct-7"
+                  }
+                ]
+              },
+              "fields": {
+                "status": "open"
+              },
+              "edges": {
+                "account": {
+                  "nodes": [
+                    {
+                      "key": {
+                        "kt": "account",
+                        "pk": "acct-7"
+                      },
+                      "fields": {
+                        "label": "Travel"
+                      },
+                      "edges": {}
+                    }
+                  ],
+                  "nextOffset": null
+                }
+              }
+            }
+          ],
+          "nextOffset": null
+        }
+      }
+    }
+  },
+  {
+    "name": "first page",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "limit": 1
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "expected": {
+      "key": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "fields": {},
+      "edges": {
+        "entries": {
+          "nodes": [
+            {
+              "key": {
+                "kt": "entry",
+                "pk": 0,
+                "loc": [
+                  {
+                    "kt": "statement",
+                    "lk": "2026-11"
+                  },
+                  {
+                    "kt": "account",
+                    "lk": "acct-7"
+                  }
+                ]
+              },
+              "fields": {
+                "amountMinor": -1250
+              },
+              "edges": {}
+            }
+          ],
+          "nextOffset": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "next page",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "limit": 1,
+          "offset": 1
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "expected": {
+      "key": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "fields": {},
+      "edges": {
+        "entries": {
+          "nodes": [
+            {
+              "key": {
+                "kt": "entry",
+                "pk": 1,
+                "loc": [
+                  {
+                    "kt": "statement",
+                    "lk": "2026-11"
+                  },
+                  {
+                    "kt": "account",
+                    "lk": "acct-7"
+                  }
+                ]
+              },
+              "fields": {
+                "amountMinor": -2300
+              },
+              "edges": {}
+            }
+          ],
+          "nextOffset": null
+        }
+      }
+    }
+  },
+  {
+    "name": "empty page",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "limit": 1,
+          "offset": 1000000
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "expected": {
+      "key": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "fields": {},
+      "edges": {
+        "entries": {
+          "nodes": [],
+          "nextOffset": null
+        }
+      }
+    }
+  },
+  {
+    "name": "filtered",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "where": {
+            "category": "maps"
+          },
+          "limit": 1
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "expected": {
+      "key": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "fields": {},
+      "edges": {
+        "entries": {
+          "nodes": [
+            {
+              "key": {
+                "kt": "entry",
+                "pk": 1,
+                "loc": [
+                  {
+                    "kt": "statement",
+                    "lk": "2026-11"
+                  },
+                  {
+                    "kt": "account",
+                    "lk": "acct-7"
+                  }
+                ]
+              },
+              "fields": {
+                "amountMinor": -2300
+              },
+              "edges": {}
+            }
+          ],
+          "nextOffset": null
+        }
+      }
+    }
+  },
+  {
+    "name": "unmatched boolean",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "where": {
+            "category": false
+          }
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "expected": {
+      "key": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "fields": {},
+      "edges": {
+        "entries": {
+          "nodes": [],
+          "nextOffset": null
+        }
+      }
+    }
+  },
+  {
+    "name": "unmatched null",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "where": {
+            "category": null
+          }
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "expected": {
+      "key": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "fields": {},
+      "edges": {
+        "entries": {
+          "nodes": [],
+          "nextOffset": null
+        }
+      }
+    }
+  },
+  {
+    "name": "identity cycle",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "account": {
+          "select": [],
+          "expand": {
+            "statements": {
+              "select": [],
+              "limit": 1
+            }
+          }
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "expected": {
+      "key": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "fields": {},
+      "edges": {
+        "account": {
+          "nodes": [
+            {
+              "key": {
+                "kt": "account",
+                "pk": "acct-7"
+              },
+              "fields": {},
+              "edges": {
+                "statements": {
+                  "nodes": [
+                    {
+                      "key": {
+                        "kt": "statement",
+                        "pk": "2026-11",
+                        "loc": [
+                          {
+                            "kt": "account",
+                            "lk": "acct-7"
+                          }
+                        ]
+                      },
+                      "fields": {},
+                      "edges": {}
+                    }
+                  ],
+                  "nextOffset": null
+                }
+              }
+            }
+          ],
+          "nextOffset": null
+        }
+      }
+    }
+  },
+  {
+    "name": "missing root",
+    "query": {
+      "select": []
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "unusual type",
+    "query": {
+      "root": {
+        "kt": "constructor",
+        "pk": 1
+      },
+      "select": []
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "unknown type",
+    "query": {
+      "root": {
+        "kt": "vendor",
+        "pk": 1
+      },
+      "select": []
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "bad coordinate",
+    "query": {
+      "root": {
+        "kt": "entry",
+        "pk": 0,
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          },
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          }
+        ]
+      },
+      "select": []
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "missing location",
+    "query": {
+      "root": {
+        "kt": "entry",
+        "pk": 0
+      },
+      "select": []
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "empty location",
+    "query": {
+      "root": {
+        "kt": "account",
+        "pk": "acct-7",
+        "loc": []
+      },
+      "select": []
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "boolean id",
+    "query": {
+      "root": {
+        "kt": "entry",
+        "pk": false,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": []
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "unknown field",
+    "query": {
+      "root": {
+        "kt": "entry",
+        "pk": 0,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [
+        "note"
+      ]
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "managed field",
+    "query": {
+      "root": {
+        "kt": "entry",
+        "pk": 0,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [
+        "events"
+      ]
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "repeated field",
+    "query": {
+      "root": {
+        "kt": "entry",
+        "pk": 0,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [
+        "amountMinor",
+        "amountMinor"
+      ]
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "unknown property",
+    "query": {
+      "root": {
+        "kt": "entry",
+        "pk": 0,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "merchant": {
+          "select": [
+            "name"
+          ]
+        }
+      },
+      "sort": "desc"
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "invalid limit",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "limit": 0
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "boolean limit",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "limit": true
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "over limit",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "limit": 51
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "negative offset",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "offset": -1
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "huge offset",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "offset": 1000001
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "unknown filter",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "where": {
+            "currency": "USD"
+          }
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "object filter",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "where": {
+            "category": {}
+          }
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "empty string filter",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "where": {
+            "category": ""
+          }
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "decimal filter",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "where": {
+            "category": 0.5
+          }
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "unknown edge",
+    "query": {
+      "root": {
+        "kt": "statement",
+        "pk": "2026-11",
+        "loc": [
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "entries": {
+          "select": [
+            "amountMinor"
+          ],
+          "expand": {
+            "account": {
+              "select": []
+            }
+          }
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "paged reference",
+    "query": {
+      "root": {
+        "kt": "entry",
+        "pk": 0,
+        "loc": [
+          {
+            "kt": "statement",
+            "lk": "2026-11"
+          },
+          {
+            "kt": "account",
+            "lk": "acct-7"
+          }
+        ]
+      },
+      "select": [],
+      "expand": {
+        "merchant": {
+          "select": [],
+          "limit": 1
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "INVALID_QUERY"
+  },
+  {
+    "name": "unbounded plan",
+    "query": {
+      "root": {
+        "kt": "account",
+        "pk": "acct-7"
+      },
+      "select": [],
+      "expand": {
+        "statements": {
+          "select": [],
+          "limit": 50,
+          "expand": {
+            "entries": {
+              "select": [],
+              "limit": 10
+            }
+          }
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "BUDGET"
+  },
+  {
+    "name": "too deep",
+    "query": {
+      "root": {
+        "kt": "account",
+        "pk": "acct-7"
+      },
+      "select": [],
+      "expand": {
+        "statements": {
+          "select": [],
+          "limit": 1,
+          "expand": {
+            "account": {
+              "select": [],
+              "expand": {
+                "statements": {
+                  "select": [],
+                  "limit": 1,
+                  "expand": {
+                    "account": {
+                      "select": [],
+                      "expand": {
+                        "statements": {
+                          "select": [],
+                          "limit": 1,
+                          "expand": {
+                            "account": {
+                              "select": []
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "context": {
+      "account": "acct-7",
+      "directory": true
+    },
+    "error": "BUDGET"
+  }
+]
