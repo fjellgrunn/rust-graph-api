@@ -11,8 +11,8 @@ include = ["examples/**", "src/**", "tests/**", "fixtures/**", "docs/**", "AGENT
 
 
 [dependencies]
-fjell-types = { git = "https://github.com/fjellgrunn/rust-types", rev = "8144ad7eb88e73355369874c2d8804a535d7ad74" }
-fjell-validation = { git = "https://github.com/fjellgrunn/rust-validation", rev = "7495033607c19c51827d0789d8ab20b521724bf6" }
+fjell-types = { git = "https://github.com/fjellgrunn/rust-types", rev = "30fabcb2547019050ce87bb88fb2a0e5c5b86843" }
+fjell-validation = { git = "https://github.com/fjellgrunn/rust-validation", rev = "3a6840a1b4d2cd8f3fe49d2b20e1df134fb1c66f" }
 serde_json = {version = "1", features = ["float_roundtrip"]}
 
 [dev-dependencies]
