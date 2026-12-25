@@ -1,4 +1,10 @@
+[![Fjell Graph API · Rust. Query records and relationships.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/rust-graph-api.jpg)](https://getfjell.com/graph.html?language=rust)
+
+[Field guide](https://getfjell.com/graph.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-graph) · [Connections](https://getfjell.com/architecture.html?language=rust#part-graph-api) · [Playbook](https://github.com/fjellgrunn/rust-graph-api/blob/2a948e77f5e712af5c440107c008a68d3f10cd5e/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell graph-api for Rust
+
+> Follow relationships in one selection. Let two purchases share one merchant, then remove permission to read the directory and compare the answers.
 
 **Source preview · Rust 1.89+ · Apache-2.0**
 
