@@ -1,14 +1,26 @@
-[![Fjell Graph API · Rust. Query records and relationships.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/rust-graph-api.jpg)](https://getfjell.com/graph.html?language=rust)
+# fjell-graph-api · Rust
 
-[Field guide](https://getfjell.com/graph.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-graph) · [Connections](https://getfjell.com/architecture.html?language=rust#part-graph-api) · [Playbook](https://github.com/fjellgrunn/rust-graph-api/blob/2a948e77f5e712af5c440107c008a68d3f10cd5e/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Query an indexed Item snapshot in Rust. Select fields and traverse relationships subject to authorization, paging and reader limits.
 
-# Fjell graph-api for Rust
+[Source preview 0.1.0-alpha.1](https://github.com/fjellgrunn/rust-graph-api/tree/2a948e77f5e712af5c440107c008a68d3f10cd5e) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-> Follow relationships in one selection. Let two purchases share one merchant, then remove permission to read the directory and compare the answers.
+## Select fields across relationships
 
-**Source preview · Rust 1.89+ · Apache-2.0**
+Start with an account and read entries under its statements. Follow the merchant key on each entry only if the caller can read the merchant. Keep the selected fields, the complete record and the required authorization checks separate.
 
-Bounded Fjell graph queries over an indexed snapshot of portable Items.
+**Public API** · `Graph`
+
+## Install in an application
+
+Use Rust 1.89 or later with Git. Add this line under `[dependencies]` in `Cargo.toml`.
+
+```toml
+fjell-graph-api = { git = "https://github.com/fjellgrunn/rust-graph-api", rev = "2a948e77f5e712af5c440107c008a68d3f10cd5e" }
+```
+
+[API reference](https://getfjell.com/graph.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-graph) · [Dependencies](https://getfjell.com/architecture.html?language=rust#part-graph-api)
+
+## Implementation details
 
 Declare the allowed fields, filters and relationships on the server. Send a JSON
 selection to fetch a tree of projections. A contained entry can navigate to its
@@ -41,7 +53,7 @@ See the [query guide](docs/query.md).
 ## Component boundary
 
 - Cargo crate `fjell-graph-api` exposes `fjell_graph_api`. See the [implementation](src/lib.rs) and [contract tests](tests).
-- Related Fjell dependencies in this language — [types](https://github.com/fjellgrunn/rust-types) · [validation](https://github.com/fjellgrunn/rust-validation)
+- Related libraries · [types](https://github.com/fjellgrunn/rust-types) · [validation](https://github.com/fjellgrunn/rust-validation)
 - The [component guide](https://getfjell.com/graph.html) compares roles across languages. The [Rust integration repository](https://github.com/fjellgrunn/rust) assembles the components.
 - Use the checkout with Git available. Source dependencies, when present, use reviewed Git revisions. This preview has no package-registry release.
 
